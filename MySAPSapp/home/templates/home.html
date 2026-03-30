@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MY SAPS - Report Crime Online | South African Police Service</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-hero {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        .step-active {
+            background-color: #1e40af;
+            color: white;
+            border-color: #1e40af;
+        }
+        .step-completed {
+            background-color: #10b981;
+            color: white;
+            border-color: #10b981;
+        }
+        .crime-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .sa-flag-strip {
+            height: 4px;
+            background: linear-gradient(to right, #de3831 33%, #ffffff 33%, #ffffff 66%, #007a4d 66%);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <div class="sa-flag-strip w-full fixed top-0 z-50"></div>
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md fixed w-full top-1 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center gap-2">
+                        <div class="bg-blue-900 p-2 rounded-lg">
+                            <i data-lucide="shield" class="h-6 w-6 text-white"></i>
+                        </div>
+                        <div>
+                            <span class="font-bold text-xl text-blue-900 tracking-tight">MY SAPS</span>
+                            <span class="hidden sm:block text-xs text-gray-500 block">South African Police Service</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-blue-900 font-medium transition">Home</a>
+                    <a href="#report" class="text-gray-700 hover:text-blue-900 font-medium transition">Report Crime</a>
+                    <a href="#track" class="text-gray-700 hover:text-blue-900 font-medium transition">Track Case</a>
+                    <a href="#emergency" class="text-gray-700 hover:text-blue-900 font-medium transition">Emergency</a>
+                    <button onclick="showReportModal()" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg font-medium transition flex items-center gap-2">
+                        <i data-lucide="alert-triangle" class="h-4 w-4"></i>
+                        Report Now
+                    </button>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button onclick="toggleMobileMenu()" class="text-gray-700 hover:text-blue-900">
+                        <i data-lucide="menu" class="h-6 w-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="#home" class="block px-3 py-2 text-gray-700 hover:bg-blue-50 rounded-md">Home</a>
+                <a href="#report" class="block px-3 py-2 text-gray-700 hover:bg-blue-50 rounded-md">Report Crime</a>
+                <a href="#track" class="block px-3 py-2 text-gray-700 hover:bg-blue-50 rounded-md">Track Case</a>
+                <a href="#emergency" class="block px-3 py-2 text-red-600 font-medium hover:bg-red-50 rounded-md">Emergency Contacts</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="gradient-hero pt-24 pb-16 px-4 sm:px-6 lg:px-8 text-white">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+            <div class="animate-fade-in">
+                <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full text-sm font-medium mb-6">
+                    <span class="flex h-2 w-2 rounded-full bg-green-400 animate-pulse"></span>
+                    System Online - 24/7 Available
+                </div>
+                <h1 class="text-4xl md:text-6xl font-bold leading-tight mb-6">
+                    Report Crime.<br>
+                    <span class="text-yellow-300">Stay Safe.</span><br>
+                    Make a Difference.
+                </h1>
+                <p class="text-xl text-blue-100 mb-8 leading-relaxed">
+                    Report incidents securely and conveniently without visiting a police station. Your safety is our priority.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <button onclick="showReportModal()" class="bg-white text-blue-900 px-8 py-4 rounded-lg font-bold text-lg hover:bg-gray-100 transition shadow-lg flex items-center justify-center gap-2">
+                        <i data-lucide="file-text" class="h-5 w-5"></i>
+                        File a Report
+                    </button>
+                    <button onclick="scrollToSection('track')" class="bg-transparent border-2 border-white text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-white/10 transition flex items-center justify-center gap-2">
+                        <i data-lucide="search" class="h-5 w-5"></i>
+                        Track Your Case
+                    </button>
+                </div>
+                <div class="mt-8 flex items-center gap-6 text-sm text-blue-100">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="lock" class="h-4 w-4"></i>
+                        <span>Secure & Confidential</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="clock" class="h-4 w-4"></i>
+                        <span>24/7 Response</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hidden md:block relative">
+                <img src="http://static.photos/technology/640x360/101" alt="SAPS Technology" class="rounded-2xl shadow-2xl opacity-90">
+                <div class="absolute -bottom-6 -left-6 bg-white text-gray-900 p-6 rounded-xl shadow-xl max-w-xs">
+                    <div class="flex items-center gap-3 mb-2">
+                        <div class="bg-green-100 p-2 rounded-full">
+                            <i data-lucide="check-circle" class="h-5 w-5 text-green-600"></i>
+                        </div>
+                        <span class="font-bold">Report #SAPS-2024-001</span>
+                    </div>
+                    <p class="text-sm text-gray-600">Status: Under Investigation</p>
+                    <p class="text-xs text-gray-500 mt-1">Updated 2 hours ago</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="bg-white py-12 border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div>
+                    <div class="text-3xl font-bold text-blue-900">15,000+</div>
+                    <div class="text-gray-600 mt-1">Cases Reported</div>
+                </div>
+                <div>
+                    <div class="text-3xl font-bold text-blue-900">98%</div>
+                    <div class="text-gray-600 mt-1">Response Rate</div>
+                </div>
+                <div>
+                    <div class="text-3xl font-bold text-blue-900">24/7</div>
+                    <div class="text-gray-600 mt-1">Availability</div>
+                </div>
+                <div>
+                    <div class="text-3xl font-bold text-blue-900">100%</div>
+                    <div class="text-gray-600 mt-1">Secure</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Crime Categories -->
+    <section id="report" class="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Select Crime Category</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Choose the type of incident you want to report. Select the category that best describes your situation.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Crime Type Cards -->
+                <div onclick="selectCrimeType('theft')" class="crime-card bg-white p-6 rounded-xl shadow-md cursor-pointer transition border-2 border-transparent hover:border-blue-500">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="bg-blue-100 p-3 rounded-lg">
+                            <i data-lucide="package-open" class="h-6 w-6 text-blue-600"></i>
+                        </div>
+                        <span class="text-xs font-medium text-gray-500 bg-gray-100 px-2 py-1 rounded">Common</span>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Theft & Burglary</h3>
+                    <p class="text-gray-600 text-sm">Stolen property, housebreaking, shoplifting, or vehicle theft.</p>
+                </div>
+
+                <div onclick="selectCrimeType('assault')" class="crime-card bg-white p-6 rounded-xl shadow-md cursor-pointer transition border-2 border-transparent hover:border-blue-500">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="bg-red-100 p-3 rounded-lg">
+                            <i data-lucide="sword" class="h-6 w-6 text-red-600"></i>
+                        </div>
+                        <span class="text-xs font-medium text-red-600 bg-red-50 px-2 py-1 rounded">Urgent</span>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Assault & Violence</h3>
+                    <p class="text-gray-600 text-sm">Physical assault, domestic violence, or threats of violence.</p>
+                </div>
+
+                <div onclick="selectCrimeType('fraud')" class="crime-card bg-white p-6 rounded-xl shadow-md cursor-pointer transition border-2 border-transparent hover:border-blue-500">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="bg-yellow-100 p-3 rounded-lg">
+                            <i data-lucide="credit-card" class="h-6 w-6 text-yellow-600"></i>
+                        </div>
+                        <span class="text-xs font-medium text-gray-500 bg-gray-100 px-2 py-1 rounded">Financial</span>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Fraud & Scams</h3>
+                    <p class="text-gray-600 text-sm">Identity theft, banking fraud, online scams, or cybercrime.</p>
+                </div>
+
+                <div onclick="selectCrimeType('property')" class="crime-card bg-white p-6 rounded-xl shadow-md cursor-pointer transition border-2 border-transparent hover:border-blue-500">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="bg-green-100 p-3 rounded-lg">
+                            <i data-lucide="home" class="h-6 w-6 text-green-600"></i>
+                        </div>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Property Damage</h3>
+                    <p class="text-gray-600 text-sm">Vandalism, arson, or intentional damage to property.</p>
+                </div>
+
+                <div onclick="selectCrimeType('drugs')" class="crime-card bg-white p-6 rounded-xl shadow-md cursor-pointer transition border-2 border-transparent hover:border-blue-500">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="bg-purple-100 p-3 rounded-lg">
+                            <i data-lucide="pill" class="h-6 w-6 text-purple-600"></i>
+                        </div>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Drugs & Substance</h3>
+                    <p class="text-gray-600 text-sm">Drug dealing, possession, or substance abuse reports.</p>
+                </div>
+
+                <div onclick="selectCrimeType('other')" class="crime-card bg-white p-6 rounded-xl shadow-md cursor-pointer transition border-2 border-transparent hover:border-blue-500">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="bg-gray-100 p-3 rounded-lg">
+                            <i data-lucide="more-horizontal" class="h-6 w-6 text-gray-600"></i>
+                        </div>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Other Incidents</h3>
+                    <p class="text-gray-600 text-sm">Missing persons, suspicious activities, or other concerns.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Report Form Modal -->
+    <div id="report-modal" class="fixed inset-0 bg-black/50 hidden z-50 overflow-y-auto">
+        <div class="min-h-screen px-4 text-center flex items-center justify-center">
+            <div class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full p-6 md:p-8 text-left relative animate-fade-in">
+                <button onclick="closeReportModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600">
+                    <i data-lucide="x" class="h-6 w-6"></i>
+                </button>
+                
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-2">File a Crime Report</h2>
+                    <p class="text-gray-600">Complete the form below. Fields marked with * are required.</p>
+                </div>
+
+                <!-- Progress Steps -->
+                <div class="flex justify-between mb-8">
+                    <div id="step-indicator-1" class="flex flex-col items-center">
+                        <div class="w-10 h-10 rounded-full border-2 flex items-center justify-center font-bold text-sm step-active">1</div>
+                        <span class="text-xs mt-2 text-gray-600">Incident</span>
+                    </div>
+                    <div class="flex-1 flex items-center px-4">
+                        <div class="h-1 w-full bg-gray-200 rounded">
+                            <div id="progress-bar" class="h-1 bg-blue-900 rounded transition-all duration-300" style="width: 33%"></div>
+                        </div>
+                    </div>
+                    <div id="step-indicator-2" class="flex flex-col items-center">
+                        <div class="w-10 h-10 rounded-full border-2 border-gray-300 flex items-center justify-center font-bold text-sm text-gray-500">2</div>
+                        <span class="text-xs mt-2 text-gray-600">Details</span>
+                    </div>
+                    <div class="flex-1 flex items-center px-4">
+                        <div class="h-1 w-full bg-gray-200 rounded"></div>
+                    </div>
+                    <div id="step-indicator-3" class="flex flex-col items-center">
+                        <div class="w-10 h-10 rounded-full border-2 border-gray-300 flex items-center justify-center font-bold text-sm text-gray-500">3</div>
+                        <span class="text-xs mt-2 text-gray-600">Review</span>
+                    </div>
+                </div>
+
+                <!-- Form Steps -->
+                <form id="crime-report-form" onsubmit="submitReport(event)">
+                    <!-- Step 1: Basic Info -->
+                    <div id="step-1" class="step-content">
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Crime Type *</label>
+                                <select id="crime-type" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none">
+                                    <option value="">Select crime type...</option>
+                                    <option value="theft">Theft & Burglary</option>
+                                    <option value="assault">Assault & Violence</option>
+                                    <option value="fraud">Fraud & Scams</option>
+                                    <option value="property">Property Damage</option>
+                                    <option value="drugs">Drugs & Substance</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Date of Incident *</label>
+                                    <input type="date" id="incident-date" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Time of Incident</label>
+                                    <input type="time" id="incident-time" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 outline-none">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Location *</label>
+                                <div class="relative">
+                                    <i data-lucide="map-pin" class="absolute left-3 top-3 h-5 w-5 text-gray-400"></i>
+                                    <input type="text" id="location" required placeholder="Enter street address or location description" class="w-full pl-10 pr-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 outline-none">
+                                </div>
+                                <p class="text-xs text-gray-500 mt-1">Be as specific as possible (suburb, city, landmarks)</p>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Province *</label>
+                                <select id="province" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 outline-none">
+                                    <option value="">Select province...</option>
+                                    <option value="EC">Eastern Cape</option>
+                                    <option value="FS">Free State</option>
+                                    <option value="GP">Gauteng</option>
+                                    <option value="KZN">KwaZulu-Natal</option>
+                                    <option value="LP">Limpopo</option>
+                                    <option value="MP">Mpumalanga</option>
+                                    <option value="NC">Northern Cape</option>
+                                    <option value="NW">North West</option>
+                                    <option value="WC">Western Cape</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Details -->
+                    <div id="step-2" class="step-content hidden">
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Description of Incident *</label>
+                                <textarea id="description" required rows="4" placeholder="Describe what happened in detail..." class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 outline-none resize-none"></textarea>
+                                <p class="text-xs text-gray-500 mt-1">Include descriptions of suspects, vehicles, or any other relevant details</p>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Value of Loss (if applicable)</label>
+                                <div class="relative">
+                                    <span class="absolute left-3 top-3 text-gray-500">R</span>
+                                    <input type="number" id="value-loss" placeholder="0.00" class="w-full pl-8 pr-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 outline-none">
+                                </div>
+                            </div>
+
+                            <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-blue-500 transition cursor-pointer">
+                                <i data-lucide="upload-cloud" class="h-8 w-8 mx-auto text-gray-400 mb-2"></i>
+                                <p class="text-sm text-gray-600">Drag and drop files here, or click to browse</p>
+                                <p class="text-xs text-gray-500 mt-1">Photos, videos, or documents (Max 10MB each)</p>
+                                <input type="file" id="evidence" multiple class="hidden" accept="image/*,video/*,.pdf">
+                            </div>
+
+                            <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 flex gap-3">
+                                <i data-lucide="alert-circle" class="h-5 w-5 text-yellow-600 flex-shrink-0 mt-0.5"></i>
+                                <div class="text-sm text-yellow-800">
+                                    <strong>Is this an emergency?</strong> If the crime is in progress or someone is in immediate danger, call <strong>10111</strong> immediately.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Contact & Submit -->
+                    <div id="step-3" class="step-content hidden">
+                        <div class="space-y-4">
+                            <div class="bg-blue-50 rounded-lg p-4 mb-4">
+                                <label class="flex items-center gap-3 cursor-pointer">
+                                    <input type="checkbox" id="anonymous" onchange="toggleAnonymous()" class="w-5 h-5 rounded border-gray-300 text-blue-900 focus:ring-blue-500">
+                                    <div>
+                                        <span class="font-medium text-gray-900">Report Anonymously</span>
+                                        <p class="text-sm text-gray-600">Your personal details won't be recorded, but we won't be able to contact you for updates.</p>
+                                    </div>
+                                </label>
+                            </div>
+
+                            <div id="contact-fields" class="space-y-4">
+                                <div class="grid md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                                        <input type="text" id="full-name" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">ID Number</label>
+                                        <input type="text" id="id-number" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 outline-none">
+                                    </div>
+                                </div>
+
+                                <div class="grid md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number *</label>
+                                        <input type="tel" id="phone" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 outline-none" placeholder="e.g. 082 123 4567">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                                        <input type="email" id="email" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 outline-none">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Preferred Contact Method</label>
+                                    <div class="flex gap-4">
+                                        <label class="flex items-center gap-2 cursor-pointer">
+                                            <input type="radio" name="contact-method" value="phone" checked class="w-4 h-4 text-blue-900">
+                                            <span class="text-sm">Phone</span>
+                                        </label>
+                                        <label class="flex items-center gap-2 cursor-pointer">
+                                            <input type="radio" name="contact-method" value="email" class="w-4 h-4 text-blue-900">
+                                            <span class="text-sm">Email</span>
+                                        </label>
+                                        <label class="flex items-center gap-2 cursor-pointer">
+                                            <input type="radio" name="contact-method" value="sms" class="w-4 h-4 text-blue-900">
+                                            <span class="text-sm">SMS</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="pt-4">
+                                <label class="flex items-start gap-3 cursor-pointer">
+                                    <input type="checkbox" required class="w-5 h-5 rounded border-gray-300 text-blue-900 focus:ring-blue-500 mt-0.5">
+                                    <span class="text-sm text-gray-600">I confirm that the information provided is true and accurate to the best of my knowledge. I understand that false reporting is a criminal offense.</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Success Message -->
+                    <div id="success-message" class="hidden text-center py-8">
+                        <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="check-circle" class="h-10 w-10 text-green-600"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">Report Submitted Successfully!</h3>
+                        <p class="text-gray-600 mb-4">Your reference number is:</p>
+                        <div class="bg-blue-50 border-2 border-blue-200 rounded-lg p-4 mb-6 inline-block">
+                            <span id="reference-number" class="text-2xl font-mono font-bold text-blue-900">SAPS-2024-XXXXX</span>
+                        </div>
+                        <p class="text-sm text-gray-500 mb-6">Please save this number to track your case status.</p>
+                        <button type="button" onclick="closeReportModal()" class="bg-blue-900 text-white px-8 py-3 rounded-lg font-medium hover:bg-blue-800 transition">
+                            Close
+                        </button>
+                    </div>
+
+                    <!-- Navigation Buttons -->
+                    <div id="form-navigation" class="flex justify-between mt-8 pt-6 border-t">
+                        <button type="button" id="prev-btn" onclick="changeStep(-1)" class="hidden px-6 py-3 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 font-medium transition">
+                            Back
+                        </button>
+                        <div class="flex-1"></div>
+                        <button type="button" id="next-btn" onclick="changeStep(1)" class="px-6 py-3 bg-blue-900 text-white rounded-lg hover:bg-blue-800 font-medium transition flex items-center gap-2">
+                            Next Step
+                            <i data-lucide="arrow-right" class="h-4 w-4"></i>
+                        </button>
+                        <button type="submit" id="submit-btn" class="hidden px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 font-medium transition flex items-center gap-2">
+                            <i data-lucide="send" class="h-4 w-4"></i>
+                            Submit Report
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Track Report Section -->
+    <section id="track" class="py-16 px-4 sm:px-6 lg:px-8 bg-white">
+        <div class="max-w-3xl mx-auto text-center">
+            <div class="bg-blue-50 rounded-2xl p-8 md:p-12">
+                <i data-lucide="search" class="h-12 w-12 text-blue-900 mx-auto mb-4"></i>
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Track Your Report</h2>
+                <p class="text-gray-600 mb-8">Enter your reference number to check the status of your case.</p>
+                
+                <form onsubmit="trackReport(event)" class="max-w-md mx-auto">
+                    <div class="flex gap-2">
+                        <input type="text" id="track-input" placeholder="e.g. SAPS-2024-00123" class="flex-1 px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 outline-none uppercase" maxlength="15">
+                        <button type="submit" class="bg-blue-900 text-white px-6 py-3 rounded-lg font-medium hover:bg-blue-800 transition">
+                            Track
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Status Result -->
+                <div id="track-result" class="hidden mt-8 text-left bg-white rounded-lg p-6 shadow-md">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-bold text-lg" id="track-ref">SAPS-2024-00123</h3>
+                        <span id="track-status" class="px-3 py-1 rounded-full text-sm font-medium bg-yellow-100 text-yellow-800">Under Review</span>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">Crime Type:</span>
+                            <span class="font-medium" id="track-type">Theft</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">Date Reported:</span>
+                            <span class="font-medium" id="track-date">2024-01-15</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">Assigned Officer:</span>
+                            <span class="font-medium">Constable M. Johnson</span>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-4 border-t">
+                        <div class="flex items-center gap-2 text-sm text-gray-600">
+                            <i data-lucide="clock" class="h-4 w-4"></i>
+                            <span>Last updated: 2 hours ago</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emergency Contacts -->
+    <section id="emergency" class="py-16 px-4 sm:px-6 lg:px-8 bg-red-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Emergency Contacts</h2>
+                <p class="text-gray-600">For immediate assistance and life-threatening emergencies</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <a href="tel:10111" class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition text-center group">
+                    <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-red-200 transition">
+                        <i data-lucide="phone-call" class="h-8 w-8 text-red-600"></i>
+                    </div>
+                    <h3 class="font-bold text-xl text-red-600 mb-1">10111</h3>
+                    <p class="text-sm text-gray-600 font-medium">Police Emergency</p>
+                    <p class="text-xs text-gray-500 mt-2">Toll-free from landline & mobile</p>
+                </a>
+
+                <a href="tel:10177" class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition text-center group">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-green-200 transition">
+                        <i data-lucide="ambulance" class="h-8 w-8 text-green-600"></i>
+                    </div>
+                    <h3 class="font-bold text-xl text-green-600 mb-1">10177</h3>
+                    <p class="text-sm text-gray-600 font-medium">Ambulance</p>
+                    <p class="text-xs text-gray-500 mt-2">Medical emergencies</p>
+                </a>
+
+                <a href="tel:112" class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition text-center group">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-blue-200 transition">
+                        <i data-lucide="smartphone" class="h-8 w-8 text-blue-600"></i>
+                    </div>
+                    <h3 class="font-bold text-xl text-blue-600 mb-1">112</h3>
+                    <p class="text-sm text-gray-600 font-medium">Mobile Emergency</p>
+                    <p class="text-xs text-gray-500 mt-2">From cellphones only</p>
+                </a>
+
+                <a href="tel:0800428428" class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition text-center group">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-purple-200 transition">
+                        <i data-lucide="shield-alert" class="h-8 w-8 text-purple-600"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-purple-600 mb-1">0800 428 428</h3>
+                    <p class="text-sm text-gray-600 font-medium">GBV Hotline</p>
+                    <p class="text-xs text-gray-500 mt-2">Gender-based violence support</p>
+                </a>
+            </div>
+
+            <div class="mt-8 bg-white rounded-xl p-6 shadow-md">
+                <div class="flex items-start gap-4">
+                    <div class="bg-yellow-100 p-3 rounded-lg flex-shrink-0">
+                        <i data-lucide="alert-triangle" class="h-6 w-6 text-yellow-600"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-gray-900 mb-2">When to Call vs When to Report Online</h4>
+                        <p class="text-gray-600 text-sm mb-3"><strong>Call 10111 immediately if:</strong> The crime is in progress, someone is injured, there is a threat to life, or suspects are still on scene.</p>
+                        <p class="text-gray-600 text-sm"><strong>Use this app if:</strong> The incident has already occurred, no immediate danger exists, you need to report for insurance purposes, or you prefer to remain anonymous.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Safety Tips -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">Safety Tips & Resources</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-6">
+                    <i data-lucide="home-security" class="h-8 w-8 text-blue-600 mb-4"></i>
+                    <h3 class="font-bold text-lg mb-2">Home Security</h3>
+                    <ul class="space-y-2 text-sm text-gray-700">
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="check" class="h-4 w-4 mt-0.5 text-blue-600 flex-shrink-0"></i>
+                            <span>Install quality door and window locks</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="check" class="h-4 w-4 mt-0.5 text-blue-600 flex-shrink-0"></i>
+                            <span>Use motion-sensor lighting outdoors</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="check" class="h-4 w-4 mt-0.5 text-blue-600 flex-shrink-0"></i>
+                            <span>Join your local community WhatsApp group</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-6">
+                    <i data-lucide="car" class="h-8 w-8 text-green-600 mb-4"></i>
+                    <h3 class="font-bold text-lg mb-2">Vehicle Safety</h3>
+                    <ul class="space-y-2 text-sm text-gray-700">
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="check" class="h-4 w-4 mt-0.5 text-green-600 flex-shrink-0"></i>
+                            <span>Always lock doors and close windows</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="check" class="h-4 w-4 mt-0.5 text-green-600 flex-shrink-0"></i>
+                            <span>Check backseat before entering vehicle</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="check" class="h-4 w-4 mt-0.5 text-green-600 flex-shrink-0"></i>
+                            <span>Park in well-lit, busy areas</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl p-6">
+                    <i data-lucide="smartphone" class="h-8 w-8 text-purple-600 mb-4"></i>
+                    <h3 class="font-bold text-lg mb-2">Digital Safety</h3>
+                    <ul class="space-y-2 text-sm text-gray-700">
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="check" class="h-4 w-4 mt-0.5 text-purple-600 flex-shrink-0"></i>
+                            <span>Never share OTPs or PINs</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="check" class="h-4 w-4 mt-0.5 text-purple-600 flex-shrink-0"></i>
+                            <span>Verify unknown numbers before transferring money</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="check" class="h-4 w-4 mt-0.5 text-purple-600 flex-shrink-0"></i>
+                            <span>Use strong, unique passwords</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-8">
+            <div class="col-span-2">
+                <div class="flex items-center gap-2 mb-4">
+                    <div class="bg-white p-2 rounded-lg">
+                        <i data-lucide="shield" class="h-6 w-6 text-gray-900"></i>
+                    </div>
+                    <span class="font-bold text-xl">MY SAPS</span>
+                </div>
+                <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                    The official digital crime reporting platform of the South African Police Service. Making communities safer through technology and citizen engagement.
+                </p>
+                <div class="flex gap-4">
+                    <a href="#" class="text-gray-400 hover:text-white transition"><i data-lucide="facebook" class="h-5 w-5"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white transition"><i data-lucide="twitter" class="h-5 w-5"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white transition"><i data-lucide="instagram" class="h-5 w-5"></i></a>
+                </div>
+            </div>
+            
+            <div>
+                <h4 class="font-bold mb-4">Quick Links</h4>
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li><a href="#home" class="hover:text-white transition">Home</a></li>
+                    <li><a href="#report" class="hover:text-white transition">Report Crime</a></li>
+                    <li><a href="#track" class="hover:text-white transition">Track Case</a></li>
+                    <li><a href="#emergency" class="hover:text-white transition">Emergency</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h4 class="font-bold mb-4">Contact SAPS</h4>
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li class="flex items-center gap-2">
+                        <i data-lucide="phone" class="h-4 w-4"></i>
+                        0800 101 111
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <i data-lucide="mail" class="h-4 w-4"></i>
+                        info@saps.gov.za
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <i data-lucide="map-pin" class="h-4 w-4"></i>
+                        Pretoria, South Africa
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto mt-8 pt-8 border-t border-gray-800 text-center text-sm text-gray-500">
+            <p>&copy; 2024 South African Police Service. All rights reserved. | <a href="#" class="hover:text-white">Privacy Policy</a> | <a href="#" class="hover:text-white">Terms of Service</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Scroll to section
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Report Modal Functions
+        let currentStep = 1;
+        const totalSteps = 3;
+
+        function showReportModal() {
+            document.getElementById('report-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            resetForm();
+        }
+
+        function closeReportModal() {
+            document.getElementById('report-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function selectCrimeType(type) {
+            document.getElementById('crime-type').value = type;
+            showReportModal();
+        }
+
+        function changeStep(direction) {
+            // Validate current step before proceeding
+            if (direction === 1 && !validateStep(currentStep)) {
+                return;
+            }
+
+            currentStep += direction;
+            updateStepDisplay();
+        }
+
+        function validateStep(step) {
+            if (step === 1) {
+                const required = ['crime-type', 'incident-date', 'location', 'province'];
+                for (let id of required) {
+                    const el = document.getElementById(id);
+                    if (!el.value.trim()) {
+                        el.focus();
+                        el.classList.add('ring-2', 'ring-red-500');
+                        setTimeout(() => el.classList.remove('ring-2', 'ring-red-500'), 2000);
+                        return false;
+                    }
+                }
+            } else if (step === 2) {
+                const desc = document.getElementById('description');
+                if (!desc.value.trim()) {
+                    desc.focus();
+                    desc.classList.add('ring-2', 'ring-red-500');
+                    setTimeout(() => desc.classList.remove('ring-2', 'ring-red-500'), 2000);
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        function updateStepDisplay() {
+            // Hide all steps
+            document.querySelectorAll('.step-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`step-${currentStep}`).classList.remove('hidden');
+
+            // Update indicators
+            for (let i = 1; i <= totalSteps; i++) {
+                const indicator = document.getElementById(`step-indicator-${i}`).querySelector('div');
+                if (i < currentStep) {
+                    indicator.className = 'w-10 h-10 rounded-full border-2 flex items-center justify-center font-bold text-sm step-completed';
+                    indicator.innerHTML = '<i data-lucide="check" class="h-5 w-5"></i>';
+                } else if (i === currentStep) {
+                    indicator.className = 'w-10 h-10 rounded-full border-2 flex items-center justify-center font-bold text-sm step-active';
+                    indicator.textContent = i;
+                } else {
+                    indicator.className = 'w-10 h-10 rounded-full border-2 border-gray-300 flex items-center justify-center font-bold text-sm text-gray-500';
+                    indicator.textContent = i;
+                }
+            }
+
+            // Update progress bar
+            const progress = ((currentStep - 1) / (totalSteps - 1)) * 100;
+            document.getElementById('progress-bar').style.width = `${progress}%`;
+
+            // Update buttons
+            document.getElementById('prev-btn').classList.toggle('hidden', currentStep === 1);
+            document.getElementById('next-btn').classList.toggle('hidden', currentStep === totalSteps);
+            document.getElementById('submit-btn').classList.toggle('hidden', currentStep !== totalSteps);
+
+            // Re-initialize icons for step indicators
+            lucide.createIcons();
+        }
+
+        function toggleAnonymous() {
+            const isAnonymous = document.getElementById('anonymous').checked;
+            const contactFields = document.getElementById('contact-fields');
+            const phoneInput = document.getElementById('phone');
+            
+            if (isAnonymous) {
+                contactFields.classList.add('opacity-50', 'pointer-events-none');
+                phoneInput.removeAttribute('required');
+            } else {
+                contactFields.classList.remove('opacity-50', 'pointer-events-none');
+                phoneInput.setAttribute('required', 'true');
+            }
+        }
+
+        function submitReport(e) {
+            e.preventDefault();
+            
+            // Generate reference number
+            const refNumber = `SAPS-2024-${Math.floor(10000 + Math.random() * 90000)}`;
+            document.getElementById('reference-number').textContent = refNumber;
+
+            // Store in localStorage (simulation)
+            const report = {
+                reference: refNumber,
+                type: document.getElementById('crime-type').value,
+                date: document.getElementById('incident-date').value,
+                location: document.getElementById('location').value,
+                province: document.getElementById('province').value,
+                status: 'Under Review',
+                timestamp: new Date().toISOString()
+            };
+            
+            let reports = JSON.parse(localStorage.getItem('saps-reports') || '[]');
+            reports.push(report);
+            localStorage.setItem('saps-reports', JSON.stringify(reports));
+
+            // Show success
+            document.querySelectorAll('.step-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById('success-message').classList.remove('hidden');
+            document.getElementById('form-navigation').classList.add('hidden');
+            
+            // Re-initialize icons
+            lucide.createIcons();
+        }
+
+        function resetForm() {
+            currentStep = 1;
+            document.getElementById('crime-report-form').reset();
+            document.getElementById('success-message').classList.add('hidden');
+            document.getElementById('form-navigation').classList.remove('hidden');
+            updateStepDisplay();
+        }
+
+        function trackReport(e) {
+            e.preventDefault();
+            const input = document.getElementById('track-input').value.trim().toUpperCase();
+            const resultDiv = document.getElementById('track-result');
+            
+            if (!input) return;
+
+            // Check localStorage first
+            const reports = JSON.parse(localStorage.getItem('saps-reports') || '[]');
+            const found = reports.find(r => r.reference === input);
+
+            if (found) {
+                document.getElementById('track-ref').textContent = found.reference;
+                document.getElementById('track-type').textContent = found.type.charAt(0).toUpperCase() + found.type.slice(1);
+                document.getElementById('track-date').textContent = found.date;
+                
+                const statuses = ['Under Review', 'Assigned', 'Investigating', 'Pending Evidence'];
+                const randomStatus = statuses[Math.floor(Math.random() * statuses.length)];
+                const statusEl = document.getElementById('track-status');
+                statusEl.textContent = found.status || randomStatus;
+                
+                // Color code status
+                if (statusEl.textContent === 'Under Review') {
+                    statusEl.className = 'px-3 py-1 rounded-full text-sm font-medium bg-yellow-100 text-yellow-800';
+                } else if (statusEl.textContent === 'Assigned' || statusEl.textContent === 'Investigating') {
+                    statusEl.className = 'px-3 py-1 rounded-full text-sm font-medium bg-blue-100 text-blue-800';
+                } else {
+                    statusEl.className = 'px-3 py-1 rounded-full text-sm font-medium bg-green-100 text-green-800';
+                }
+                
+                resultDiv.classList.remove('hidden');
+            } else {
+                // Simulate finding a report for demo purposes
+                if (input.startsWith('SAPS-')) {
+                    document.getElementById('track-ref').textContent = input;
+                    document.getElementById('track-type').textContent = 'Theft';
+                    document.getElementById('track-date').textContent = '2024-01-20';
+                    document.getElementById('track-status').textContent = 'Under Investigation';
+                    document.getElementById('track-status').className = 'px-3 py-1 rounded-full text-sm font-medium bg-blue-100 text-blue-800';
+                    resultDiv.classList.remove('hidden');
+                } else {
+                    alert('Report not found. Please check your reference number and try again.');
+                    resultDiv.classList.add('hidden');
+                }
+            }
+        }
+
+        // Close modal on outside click
+        document.getElementById('report-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeReportModal();
+            }
+        });
+
+        // Initialize date input max to today
+        document.getElementById('incident-date').max = new Date().toISOString().split('T')[0];
+    </script>
+</body>
+</html>
